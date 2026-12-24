@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Jeany ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F8F3F0;
+    color: #776461;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #F1E2DF, transparent 65%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* PAGE */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    animation: fade 1s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* COVER */
+
+#home {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.cover {
+    max-width: 440px;
+    width: 100%;
+    padding: 45px 25px;
+}
+
+.small-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #AD918A;
+    margin-bottom: 28px;
+}
+
+.cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-weight: 400;
+    font-style: italic;
+    color: #987572;
+}
+
+.heart {
+    font-size: 36px;
+    margin: 30px 0;
+    color: #C49A94;
+}
+
+.message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    line-height: 2;
+    font-size: 16px;
+    color: #987F79;
+    margin: 25px 0 35px;
+}
+
+.open-btn {
+    background: #A98580;
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+    border-radius: 3px;
+}
+
+.open-btn:hover {
+    background: #8D6C68;
+    transform: translateY(-3px);
+}
+
+.bottom-text {
+    margin-top: 40px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B6A09A;
+}
+
+/* LETTER PAGE */
+
+#letterPage {
+    justify-content: center;
+    padding: 50px 18px 100px;
+}
+
+.letter {
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+    padding: 40px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid #EDE2DE;
+    border-radius: 5px;
+}
+
+.letter-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.letter-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    color: #987572;
+}
+
+.letter-heading p {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #B69A94;
+}
+
+.line {
+    height: 1px;
+    background: #EADDD8;
+    margin: 28px 0;
+}
+
+/* PHOTO GALLERY */
+
+.gallery-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 400;
+    color: #987572;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 35px;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 9px 9px 17px;
+    box-shadow: 0 5px 18px rgba(100,70,60,.10);
+    transition: .3s;
+}
+
+.polaroid:hover {
+    transform: translateY(-5px) rotate(0deg);
+}
+
+.polaroid:nth-child(1) {
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.polaroid:nth-child(3) {
+    grid-column: 1 / 3;
+    width: 75%;
+    justify-self: center;
+    transform: rotate(-1deg);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.polaroid:nth-child(3) img {
+    aspect-ratio: 16 / 9;
+}
+
+.caption {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #A98580;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* TEXT */
+
+.letter-content {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #776B67;
+}
+
+.letter-content p {
+    margin-bottom: 24px;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 23px;
+    color: #A47B77;
+}
+
+.end-heart {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+/* BUTTONS */
+
+.back-btn {
+    display: block;
+    margin: 35px auto 0;
+    background: transparent;
+    color: #A98580;
+    border: 1px solid #D8C2BC;
+    padding: 12px 25px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+/* MUSIC BUTTON */
+
+.music {
+    position: fixed;
+    bottom: 20px;
+    right: 18px;
+    z-index: 10;
+}
+
+.music button {
+    background: #A98580;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .cover h1 {
+        font-size: 35px;
+    }
+
+    .letter {
+        padding: 30px 21px;
+    }
+
+    .letter-heading h2 {
+        font-size: 27px;
+    }
+
+    .letter-content {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+    <source src="sad-piano.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- FIRST PAGE -->
+
+<section class="page active" id="home">
+
+    <div class="cover">
+
+        <div class="small-title">
+            A LITTLE LETTER FOR
+        </div>
+
+        <h1>For Cintaku Jeany</h1>
+
+        <div class="heart">♡</div>
+
+        <div class="message">
+            Some people come into our lives
+            unexpectedly, but somehow,
+            they leave a beautiful feeling
+            that stays forever.
+        </div>
+
+        <button class="open-btn" onclick="openLetter()">
+            OPEN MY LETTER ♡
+        </button>
+
+        <div class="bottom-text">
+            MADE WITH LOVE, JUST FOR YOU
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECOND PAGE -->
+
+<section class="page" id="letterPage">
+
+    <div class="letter">
+
+        <div class="letter-heading">
+            <h2>Dear Jeany,</h2>
+            <p>A MESSAGE FROM MY HEART</p>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- PHOTO SECTION -->
+
+        <h3 class="gallery-title">
+            Our Little Memories ♡
+        </h3>
+
+        <div class="gallery">
+
+            <div class="polaroid">
+                <img src="photo1.jpeg" alt="Our first memory">
+                <div class="caption">Our little moment ♡</div>
+            </div>
+
+            <div class="polaroid">
+                <img src="photo2.jpeg" alt="Our second memory">
+                <div class="caption">A memory to keep ♡</div>
+            </div>
+
+            <div class="polaroid">
+                <img src="photo3.jpeg" alt="Our third memory">
+                <div class="caption">Wish we had more time together ♡</div>
+            </div>
+
+        </div>
+
+        <div class="line"></div>
+
+        <!-- LONG TEXT -->
+
+        <div class="letter-content">
+
+            <p>
+            honestly, aku still tak percaya yang kita kena berjauhan secepat ni. Rasa macam baru je kenal kamu, baru nak biasakan diri dengan kehadiran kamu, baru nak enjoy all those little moments together, and suddenly you have to go back to Indonesia.
+            </p>
+
+            <p>
+            i know kita baru kenal dalam seminggu, and maybe for some people, seminggu tu tak cukup pun untuk kenal seseorang dengan lebih dalam. Tapi entah kenapa, dalam masa yang singkat tu you managed to make me feel something yang susah nak explain. Aku tak expect pun yang someone I just met could leave this kind of impression dekat aku.
+            </p>
+
+            <p>
+            honestly, I’m going to miss you sayang. I’ll miss our conversations, our random stories, the way we laugh over silly things, and all those little things yang mungkin nampak biasa je bagi kamu, but actually mean a lot to me. Kadang-kadang benda simple macam dapat text daripada kamu pun dah cukup untuk buat hari aku jadi better.
+            </p>
+
+            <p>
+            aku tahu LDR bukan benda yang mudah. Especially bila kita berada dekat negara yang berbeza, dengan masa, jarak and kehidupan masing-masing. There will be days when we’re busy, days when we barely have time to talk, and maybe there will be misunderstandings too. But I hope we won’t let those things become a reason untuk kita slowly lose each other.
+            </p>
+
+            <p>
+            i don’t expect kamu to be available all the time, and I don’t want you to feel like you have to reply me every second. Kamu have your own life, your studies, your family and your responsibilities. So please, jangan pernah rasa terbeban dengan kehadiran aku. Just do what makes you happy, take care of yourself and don’t forget to rest.
+            </p>
+
+            <p>
+            aku cuma berharap, walaupun nanti kita dah jauh, jangan sampai kita jadi strangers lagi. Let’s keep communicating, keep sharing our stories, and keep knowing each other better. I want us to be comfortable with each other, even when distance makes everything a little harder.
+            </p>
+
+            <p>
+            and one thing I want kamu to know, aku tak nak terburu-buru dalam hal ni. I don’t want to make promises that sound beautiful but are difficult to keep. Aku lebih suka kita sama-sama tunjuk effort, appreciate each other and let things grow naturally. Kalau memang kita sama-sama nak teruskan, then let’s make it work, one step at a time.
+            </p>
+
+            <p>
+            please take care of yourself dekat sana, okay? Jangan lupa makan, jangan terlalu penat, and please get enough sleep. Kalau ada apa-apa yang mengganggu fikiran kamu, don’t keep everything to yourself. You can always talk to me. Even though aku tak boleh ada dekat sebelah kamu physically, at least I hope I can be someone yang kamu feel comfortable to talk to.
+            </p>
+
+            <p>
+            Thank you for coming into my life, even if it was just for a week before distance came between us again. Thank you for every little moment, every conversation and every smile. Maybe it sounds funny sebab kita baru kenal, but I’m genuinely grateful that I got the chance to meet kamu.
+            </p>
+
+            <p>
+            I really hope this isn’t just a short story that ends because of distance. I hope one day nanti kita boleh meet again, spend time together, create more memories and enjoy each other’s company without having to worry about when the next goodbye will happen.
+            </p>
+
+            <p>
+            For now, let’s just do our best, okay? No pressure, no unnecessary expectations. Kita sama-sama belajar untuk faham each other, jaga communication and appreciate whatever we have right now.
+            </p>
+
+            <p>
+            I’ll definitely miss you sayangg. Maybe more than I expected, especially for someone I’ve only known for a week. But I guess sometimes, it doesn’t take a long time for someone to become special.
+            </p>
+
+            <p>
+            And honestly, I’m glad that person was you sayangggg ❤️
+            </p>
+
+        </div>
+
+        <div class="line"></div>
+
+        <div class="signature">
+            With love, always ♡
+        </div>
+
+        <div class="end-heart">🤍</div>
+
+        <button class="back-btn" onclick="goBack()">
+            BACK TO COVER
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MUSIC CONTROL -->
+
+<div class="music">
+    <button id="musicBtn" onclick="toggleMusic()">
+        ♫ MUSIC OFF
+    </button>
+</div>
+
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+// OPEN LETTER
+
+function openLetter() {
+
+    document.getElementById("home").classList.remove("active");
+
+    document.getElementById("letterPage").classList.add("active");
+
+    window.scrollTo(0, 0);
+
+    playMusic();
+}
+
+// BACK TO COVER
+
+function goBack() {
+
+    document.getElementById("letterPage").classList.remove("active");
+
+    document.getElementById("home").classList.add("active");
+
+    window.scrollTo(0, 0);
+
+}
+
+// PLAY MUSIC
+
+function playMusic() {
+
+    music.volume = 0.35;
+
+    music.play().then(() => {
+
+        isPlaying = true;
+        musicBtn.innerHTML = "♫ MUSIC ON";
+
+    }).catch(() => {
+
+        musicBtn.innerHTML = "♫ PLAY MUSIC";
+
+    });
+
+}
+
+// MUSIC TOGGLE
+
+function toggleMusic() {
+
+    if (isPlaying) {
+
+        music.pause();
+        isPlaying = false;
+        musicBtn.innerHTML = "♫ MUSIC OFF";
+
+    } else {
+
+        playMusic();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
